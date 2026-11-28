@@ -10,6 +10,7 @@ const REQUIRED = [
   { key: 'timing', label: 'Timing' },
   { key: 'hoursPerWeek', label: 'Hours per week' },
   { key: 'weeksPerYear', label: 'Weeks per year' },
+  { key: 'continueInCollege', label: 'Continue in college' },
 ]
 
 function isBlank(value) {

@@ -77,6 +77,7 @@ export default function CommonAppFields({ activity }) {
       </p>
 
       <Field label="Activity type" value={activity.type} />
+      <Field label="Sport/team" value={activity.sport} />
       <Field label="Position / Leadership" value={activity.position} limit={LIMITS.position} />
       <Field label="Organization" value={activity.organization} limit={LIMITS.organization} />
       <Field label="Description" value={activity.description} limit={LIMITS.description} />
@@ -91,7 +92,8 @@ export default function CommonAppFields({ activity }) {
         <Stat label="Hours per week" value={activity.hoursPerWeek} />
         <Stat label="Weeks per year" value={activity.weeksPerYear} />
         <Stat label="Hours per year" value={hours === null ? null : hours.toLocaleString('en-US')} />
-        <Stat label="Continue in college" value={activity.continueInCollege ? 'Yes' : 'No'} />
+        <Stat label="Continue in college" value={activity.continueInCollege === null ? null : activity.continueInCollege ? 'Yes' : 'No'}
+        />
       </dl>
 
       {missing.length ? (

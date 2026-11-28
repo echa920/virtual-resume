@@ -44,9 +44,11 @@ goes somewhere worth reading.
 
 ## Status
 
-`src/portfolioData.js` currently holds **invented sample data** — 10 activities
-sized to show how real text behaves. Pablo will replace it with real content and
-photos. Do not present the sample activities as his real history.
+`src/portfolioData.js` holds Pablo's **real** activities. As of 2026-11-28 the
+Common App fields for eight of them match his submitted-draft application text
+(the 2026–27 form wording, e.g. "Athletics (JV or varsity)"). `class-president`
+and `wakesurfing` are not in the application. Write-ups (`detail`, `highlights`)
+must never contradict the 150-character descriptions.
 
 ## Commands
 

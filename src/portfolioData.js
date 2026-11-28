@@ -30,8 +30,8 @@ export const profile = {
   badge: 'First in my family to attend a university in the United States',
 
   intro:
-    'Four things have taken most of my time in high school: a newscast I built ' +
-    'from nothing, a basketball court, Model UN, and code. Click any activity ' +
+    'Four things have taken most of my time in high school: a newscast I helped ' +
+    'build from nothing, a basketball court, Model UN, and code. Click any activity ' +
     'for the version that does not fit in 150 characters.',
 
   location: 'Medellín, Colombia',
@@ -85,7 +85,9 @@ export const LIMITS = {
   honor: 100,
 }
 
-// The Common App "Activity type" dropdown. Use one of these verbatim.
+// The pre-2026 Common App "Activity type" dropdown. The 2026–27 form renamed
+// these (e.g. 'Athletics (JV or varsity)'), and activities now use the new
+// wording exactly as it appears on Pablo's form. Kept for reference only.
 export const ACTIVITY_TYPES = [
   'Academic',
   'Art',
@@ -154,27 +156,27 @@ export const activities = [
     id: 'ut-prep',
     category: 'academic',
     type: 'Computer/Technology',
-    position: 'Student',
-    organization: 'UT PREP Summer STEM Camp, University of Texas',
+    position: 'Main Engineer, Mars Rover',
+    organization: 'University of Texas at Austin Summer STEM Program',
     description:
-      'Five-week summer camp, 8-hour days Monday to Thursday. Completed six Python coursework modules and built projects including a video game.',
+      'Built Lelantos, an app linking people by six degrees of separation, and fixed its path logic (7 to 6); coded a Mars rover logging temperatures.',
     // June–July 2026, the summer straight after 10th grade finished.
     grades: [10],
     timing: [TIMING.break],
-    // 16 Jun – 17 Jul 2026. Week one started on the Tuesday, so 4 weeks of
-    // 32 hours plus one of 24 = 152 hours; 30/week is the honest average.
-    hoursPerWeek: 30,
-    weeksPerYear: 5,
+    hoursPerWeek: 34,
+    weeksPerYear: 4,
     continueInCollege: true,
     detail: [
-      'Five weeks at the University of Texas, starting 16 June 2026, eight hours a day from Monday to Thursday. About 150 hours of actual desk time in a month.',
-      'The structure was six coursework modules in Python, each one building on the last, then applying them to projects of our own — a video game among them.',
-      'Every module is on GitHub under the UT-Prep-4 organisation, timestamped as I worked through it. It is the closest thing I have to a public record of how I actually learned to code, rather than a claim that I did.',
+      'A summer STEM program at the University of Texas at Austin in 2026, at about 34 hours a week.',
+      'I built Lelantos, an app that links people to one another through six degrees of separation. Its path logic was finding connections in seven steps, and I fixed it so it finds them in six.',
+      'I was also the main engineer on a Mars rover, which I coded to log temperatures.',
+      'The Python coursework from the program is on GitHub under the UT-Prep-4 organisation, timestamped as I worked through it. It is the closest thing I have to a public record of how I actually learned to code, rather than a claim that I did.',
     ],
     highlights: [
-      'Six coursework modules completed in five weeks',
-      '~150 hours of Python',
-      'Work published publicly, module by module',
+      'Built Lelantos, a six-degrees-of-separation app',
+      'Fixed its path logic, from 7 steps to 6',
+      'Main engineer on a Mars rover that logs temperatures',
+      'Coursework published publicly on GitHub',
     ],
     media: [],
   },
@@ -182,24 +184,28 @@ export const activities = [
     id: 'model-un',
     category: 'academic',
     type: 'Debate/Speech',
-    position: 'Delegate',
-    organization: 'Model United Nations, conferences across Medellín',
+    // Answered "No" to the form's leadership question, so there is no role.
+    position: '',
+    notRequired: ['position'],
+    organization: 'UN Montessori Internal and external committees',
     description:
-      'Attended 10 Model UN conferences across Medellín as a delegate. Won Best Delegate, Best Speaker twice, and Best Portfolio.',
+      'Passed a DISEC resolution regulating autonomous weapons, 17 of 20 votes in favor; Best Delegate, Best Speaker, and Best Argument across 10 conferences',
     grades: [9, 10, 11],
     timing: [TIMING.year],
-    hoursPerWeek: null,
-    weeksPerYear: null,
+    hoursPerWeek: 3,
+    weeksPerYear: 30,
     continueInCollege: true,
     detail: [
-      'Ten conferences across Medellín over five years, always as a delegate and always participating rather than sitting quiet in the back rows.',
-      'The awards came in three forms: Best Delegate, Best Speaker twice, and Best Portfolio. The portfolio award is the one I care about most, because it is the only one that measures preparation rather than performance on the day.',
+      'Ten Model UN conferences, in my school’s internal committees and in external ones.',
+      'In DISEC, the disarmament and international security committee, I passed a resolution regulating autonomous weapons, with 17 of the 20 votes in favor.',
+      'Across the ten conferences I won Best Delegate, Best Speaker and Best Argument.',
     ],
     highlights: [
-      '10 conferences attended',
+      'DISEC resolution on autonomous weapons passed, 17 of 20 votes',
+      '10 conferences',
       'Best Delegate',
-      'Best Speaker, twice',
-      'Best Portfolio',
+      'Best Speaker',
+      'Best Argument',
     ],
     media: [],
   },
@@ -209,24 +215,30 @@ export const activities = [
     id: 'villatina',
     category: 'service',
     type: 'Community Service (Volunteer)',
-    position: 'Volunteer',
-    organization: 'Villatina community project, Medellín',
+    // Answered "No" to the form's leadership question, so there is no role.
+    position: '',
+    organization: "Villatina Children's Foundation",
     description:
-      'Volunteer with the Villatina community in Medellín every Christmas, and once or twice a quarter through the rest of the year.',
+      'Tutored 5 kids weekly for 4 years; all stayed in school, learned to read and play a hard game; founded Puerto Boyacá toy drives, 2023–26.',
     // Left empty deliberately: this is charitable work, not a school activity.
     // Note the Common App's own field means which school YEARS you took part
     // (9th/10th/11th), not marks — so it will still want at least one ticked.
     grades: [],
-    notRequired: ['grades'],
+    notRequired: ['grades', 'position'],
     timing: [TIMING.all],
-    hoursPerWeek: 4,
-    weeksPerYear: 6, // ~1–2 per quarter plus Christmas.
+    hoursPerWeek: 5,
+    weeksPerYear: 25,
     continueInCollege: true,
     detail: [
-      'I go every Christmas, and once or twice a quarter the rest of the year. It is the one thing on this list that has nothing to do with school, applications or a team sheet.',
-      'What we actually do there, and what it has meant, is the part still missing from this page — and it is the part worth writing.',
+      'Through the Villatina Children’s Foundation in Medellín, I have tutored the same five children every week for four years.',
+      'All five have stayed in school. They learned to read, and they learned to play a hard game.',
+      'Separately, I founded toy drives in Puerto Boyacá, which ran from 2023 to 2026.',
     ],
-    highlights: ['Every Christmas, plus 1–2 visits a quarter'],
+    highlights: [
+      'Tutored 5 children weekly for 4 years',
+      'All 5 stayed in school and learned to read',
+      'Founded the Puerto Boyacá toy drives, 2023–26',
+    ],
     media: [],
   },
 
@@ -235,25 +247,25 @@ export const activities = [
     id: 'newscast',
     category: 'extracurricular',
     type: 'Journalism/Publication',
-    position: 'Founder and President',
-    organization: 'Newscast System, Colegio Montessori Medellín',
+    position: 'Co-founder and Head Reporter',
+    organization: "Colegio Montessori's News Broadcasting team: MSNN",
     description:
-      "Founded the school's newscast system. Recorded 160+ hours of interviews, news and events, and recruited and trained 15 reporters.",
+      'Co-founded newscast; head reporter; built student-run broadcast on own website, aired at assembly; 10 episodes, 3,060 viewers, team grew from 6 to 15.',
     grades: [9, 10, 11],
     timing: [TIMING.year],
-    // 85 hours across three years ≈ 28 a year, which over a 28-week stretch of
-    // the school year is about 1 hour a week.
-    hoursPerWeek: 1,
-    weeksPerYear: 28,
+    hoursPerWeek: 8,
+    weeksPerYear: 38,
     continueInCollege: true,
     detail: [
-      'The school had no newscast. I started one in 2023 and have run it since, which meant working out everything from scratch — what to cover, how to record it, and who would still be doing it after I graduate.',
-      'Across four years we recorded more than 160 hours of interviews, news and school events. The part that took the longest was not the recording, it was recruiting: 15 reporters joined and were trained, which is what makes it a system rather than a one-person project.',
+      'MSNN is Colegio Montessori’s student-run newscast. The school had none, so in 2023 a group of us built one. I was one of its founding members, and I am its head reporter.',
+      'It runs on its own website, and episodes are aired at school assembly.',
+      'So far we have made 10 episodes, with 3,060 viewers. The team started with six people and has grown to fifteen.',
     ],
     highlights: [
-      'Founded the newscast from nothing',
-      '160+ hours of interviews, news and events recorded',
-      '15 reporters recruited and trained',
+      'Co-founder and head reporter',
+      '10 episodes, 3,060 viewers',
+      'Aired at school assembly',
+      'Team grew from 6 to 15',
     ],
     media: [],
   },
@@ -261,26 +273,27 @@ export const activities = [
     id: 'basketball',
     category: 'extracurricular',
     type: 'Athletics: JV/Varsity',
-    position: 'Team Captain',
-    organization: 'Colegio Montessori Medellín and club team',
+    sport: 'Basketball',
+    position: 'School Team Captain (4 years)',
+    organization: "Colegio Montessori's Basketball team and UBK team",
     description:
-      'Seven years on school and club teams, named captain of both in my third year. MVP at Miami Heat camp and the Barranquilla international games.',
+      '5x school champs, 2023 state, 2022 national titles; as captain, rebuilt training to end infighting; won 2026 Barranquilla tournament, lost only once',
     grades: [9, 10, 11],
     timing: [TIMING.all],
-    // 4 sessions a week at 1h30 = 6 hours. Weeks per year still needed.
-    hoursPerWeek: 8,
-    weeksPerYear: null,
+    hoursPerWeek: 11,
+    weeksPerYear: 40,
     continueInCollege: true,
     detail: [
-      'Seven years of basketball across my school team and a club team, which between them run most of the year rather than a single season.',
-      'Training runs to about eight hours a week across four sessions, before games.',
-      'I was made captain of both in my third year. That was decided on leadership rather than being the best player on the floor, and it is the reason basketball is on this list at all.',
-      'The two MVP awards came at the Miami Heat basketball camp and the Barranquilla international games.',
+      'Seven years of basketball across two teams: Colegio Montessori’s school team and the UBK club team.',
+      'With the school team we have won five school championships, a state title in 2023 and a national title in 2022. In 2026 we won the Barranquilla tournament, losing only once.',
+      'I have been the school team’s captain for four years. When the team was fighting among itself, I rebuilt the way we trained to put an end to it.',
+      'Individually, I was named MVP at the Miami Heat basketball camp and at the Barranquilla international games.',
     ],
     highlights: [
-      '7 years, school and club teams',
-      '~8 hours a week of training',
-      'Captain of both teams from year three',
+      '5 school championships',
+      '2023 state title, 2022 national title',
+      'Won the 2026 Barranquilla tournament, one loss',
+      'School captain for four years',
       'MVP, Miami Heat camp',
       'MVP, Barranquilla international games',
     ],
@@ -297,21 +310,54 @@ export const activities = [
     id: 'robotics',
     category: 'extracurricular',
     type: 'Robotics',
-    position: 'Team Member',
-    organization: 'VEX Robotics competition team',
+    // Answered "No" to the form's leadership question, so there is no role.
+    position: '',
+    notRequired: ['position'],
+    organization: "Colegio Montessori's VEX Robotics team",
     description:
-      'Competed in two VEX robotics competitions. Helped design and build three robots, two of which won their competition.',
+      'Built launcher myself; fixed ball jams and chain derails mid-match; coded firing sequence and trained the driver; 4th of 16 nationally.',
     grades: [10],
     timing: [TIMING.year],
-    hoursPerWeek: null,
-    weeksPerYear: null,
+    hoursPerWeek: 6,
+    weeksPerYear: 38,
     continueInCollege: true,
     detail: [
-      'Two VEX competitions, three robots built with the team, two of them winning. Robotics is also one of my formal courses at school, so the competition work and the coursework fed each other.',
+      'On Colegio Montessori’s VEX Robotics team, I built our robot’s launcher myself.',
+      'During matches I was the one keeping it running: clearing ball jams and fixing chain derails mid-match.',
+      'I also coded the firing sequence and trained our driver to use it. We finished 4th of 16 teams nationally.',
+      'Robotics is also one of my formal courses at school, so the competition work and the coursework fed each other.',
     ],
     highlights: [
-      '2 VEX competitions entered',
-      '3 robots built, 2 of them winning',
+      'Built the launcher myself',
+      'Coded the firing sequence and trained the driver',
+      'Fixed jams and derails mid-match',
+      '4th of 16 nationally',
+    ],
+    media: [],
+  },
+  {
+    id: 'band',
+    category: 'extracurricular',
+    type: 'Art',
+    position: 'First Chair, Trumpet',
+    organization: "Colegio Montessori's school band",
+    description:
+      "First chair in trumpet: played the Colombian and school anthems for the governor; mentored 5 peers who performed at the school's 50th anniversary.",
+    // Not readable from the pasted form: the grade, timing and college boxes.
+    grades: [],
+    timing: [],
+    hoursPerWeek: 5,
+    weeksPerYear: 40,
+    continueInCollege: null,
+    detail: [
+      'I play trumpet in Colegio Montessori’s school band, as first chair.',
+      'We played the Colombian national anthem and the school anthem for the governor.',
+      'I also mentored five of my peers, who went on to perform at the school’s 50th anniversary.',
+    ],
+    highlights: [
+      'First chair, trumpet',
+      'Played the anthems for the governor',
+      'Mentored 5 peers who performed at the 50th anniversary',
     ],
     media: [],
   },
@@ -345,6 +391,34 @@ export const activities = [
   },
 
   // ----------------------------------------------------------------- outdoor
+  {
+    id: 'ranch',
+    category: 'outdoor',
+    type: 'Family responsibilities',
+    position: 'Co-owner, cattle ranch',
+    // Left blank on the form: there is no organization for this one.
+    organization: '',
+    notRequired: ['organization'],
+    description:
+      'Co-own a farm stake: run records, money, and sales for my half; also manage births, health checks, pasture care, and cattle bought/sold at 4 auctions.',
+    // Not readable from the pasted form: the grade, timing and college boxes.
+    grades: [],
+    timing: [],
+    hoursPerWeek: 5,
+    weeksPerYear: 45,
+    continueInCollege: null,
+    detail: [
+      'I co-own a stake in a cattle farm. My half is mine to run: I keep its records, handle its money and make its sales.',
+      'Beyond the books, I manage births, health checks and pasture care, and I have bought and sold cattle at four auctions.',
+    ],
+    highlights: [
+      'Co-owner of a farm stake',
+      'Records, money and sales for my half',
+      'Births, health checks and pasture care',
+      'Cattle bought and sold at 4 auctions',
+    ],
+    media: [],
+  },
   // STUB — created only so the two wakesurfing clips have somewhere to live.
   // Everything factual about it is still unknown: how many years, how often,
   // where, whether it is coached or just family weekends. Fill the nulls in or
@@ -390,7 +464,7 @@ export const activities = [
 export const honors = [
   {
     id: 'mun-awards',
-    title: 'Model UN: Best Delegate, Best Speaker (×2), Best Portfolio',
+    title: 'Model UN: Best Delegate, Best Speaker, Best Argument',
     grades: [],
     level: null,
   },
