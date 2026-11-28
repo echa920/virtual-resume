@@ -361,34 +361,6 @@ export const activities = [
     ],
     media: [],
   },
-  {
-    id: 'class-president',
-    category: 'extracurricular',
-    type: 'Student Govt./Politics',
-    position: 'Classroom President; Personero Candidate',
-    organization: 'Colegio Montessori Medellín',
-    description:
-      'Classroom president all year. Ran for personero, the school-wide student representative, and placed second against four other candidates.',
-    // 7th grade cannot be ticked: the Common App records grades 9 and up. It
-    // stays in the write-up, where it is true.
-    grades: [11],
-    timing: [TIMING.all],
-    // The form has no all-year-round option for hours: it wants a number even
-    // when the role never really stops. An honest estimate is what goes here.
-    hoursPerWeek: null,
-    weeksPerYear: 40,
-    continueInCollege: true,
-    detail: [
-      'Classroom president, elected by the people I sit with every day — once in 7th grade and again in 11th, four years apart. Winning it the second time, after they had already seen me do the job once, is the part that means something.',
-      'In 11th grade I also ran for personero, the student elected to represent the whole school rather than one classroom, and came second out of five candidates.',
-      'It is a real campaign: you stand in front of every year group and ask them to pick you. Losing it narrowly, to people I still see every day, taught me more than the classroom elections I won.',
-    ],
-    highlights: [
-      'Second of five in the school-wide personero election',
-      'Classroom president, elected twice',
-    ],
-    media: [],
-  },
 
   // ----------------------------------------------------------------- outdoor
   {
@@ -418,41 +390,6 @@ export const activities = [
       'Cattle bought and sold at 4 auctions',
     ],
     media: [],
-  },
-  // STUB — created only so the two wakesurfing clips have somewhere to live.
-  // Everything factual about it is still unknown: how many years, how often,
-  // where, whether it is coached or just family weekends. Fill the nulls in or
-  // delete this entry; do not send the link to anyone while it reads like this.
-  {
-    id: 'wakesurfing',
-    category: 'outdoor',
-    type: 'Athletics: Club',
-    position: '',
-    // Not a claim about a club or team — just a label so the entry is
-    // clickable in the list. Replace it with the real organization.
-    organization: 'Wakesurfing',
-    description: '',
-    grades: [],
-    timing: [],
-    hoursPerWeek: null,
-    weeksPerYear: null,
-    continueInCollege: null,
-    detail: [],
-    highlights: [],
-    media: [
-      {
-        type: 'video',
-        src: 'media/wakesurf-1.mp4',
-        poster: 'media/wakesurf-1-poster.jpg',
-        caption: 'Wakesurfing',
-      },
-      {
-        type: 'video',
-        src: 'media/wakesurf-2.mp4',
-        poster: 'media/wakesurf-2-poster.jpg',
-        caption: 'Wakesurfing',
-      },
-    ],
   },
 ]
 
