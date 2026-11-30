@@ -313,7 +313,7 @@ export const activities = [
     position: 'Captain, school team and UBK club (4 years each)',
     organization: "Colegio Montessori's Basketball team and UBK team",
     description:
-      '5x school champs, 2023 state, 2022 national titles; as captain, rebuilt training to end infighting; won 2026 Barranquilla tournament, lost only once',
+      '5x school champs, 2024 state, 2022 national titles; as captain, rebuilt training to end infighting; won 2026 Barranquilla tournament, lost only once',
     grades: [9, 10, 11],
     timing: [TIMING.all],
     hoursPerWeek: 11,
@@ -321,13 +321,13 @@ export const activities = [
     continueInCollege: true,
     detail: [
       'Seven years of basketball across two teams: Colegio Montessori’s school team and the UBK club team.',
-      'With the school team we have won five school championships, a state title in 2023 and a national title in 2022. We won the Barranquilla tournament twice, in 2024 and again in 2026, when we lost only once.',
+      'With the school team we have won five school championships, a state title in 2024 and a national title in 2022. We won the Barranquilla tournament twice, in 2024 and again in 2026, when we lost only once.',
       'I have been captain of both teams for four years, the school team and the UBK club team. When the school team was fighting among itself, I rebuilt the way we trained to put an end to it.',
       'Individually, I was named MVP at the Miami Heat basketball camp and at the Barranquilla international games. At the Miami Heat camp I also won the Best Teammate Award.',
     ],
     highlights: [
       '5 school championships',
-      '2023 state title, 2022 national title',
+      '2024 state title, 2022 national title',
       'Barranquilla champions twice, 2024 and 2026',
       'Captain of the school team for four years',
       'Captain of the UBK club team for four years',
@@ -511,7 +511,7 @@ export const honors = [
   {
     id: 'mun-awards',
     title: 'Model UN: Best Delegate, Best Speaker, Best Argument',
-    grades: [],
+    grades: [9, 10, 11],
     // Won at school and regional conferences; the form takes one level, so the highest.
     level: 'State/Regional',
   },
@@ -524,19 +524,19 @@ export const honors = [
   {
     id: 'mvp-barranquilla',
     title: 'MVP, Barranquilla International Games (basketball)',
-    grades: [],
+    grades: [11],
     level: 'International',
   },
   {
     id: 'state-champions',
-    title: 'State Basketball Champions, Colegio Montessori team (2023)',
-    grades: [],
+    title: 'State Basketball Champions, Colegio Montessori team (2024)',
+    grades: [9],
     level: 'State/Regional',
   },
   {
     id: 'mvp-miami',
     title: 'MVP and Best Teammate Award, Miami Heat Basketball Camp',
-    grades: [],
+    grades: [9],
     level: 'International',
   },
 ]
