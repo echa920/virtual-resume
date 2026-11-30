@@ -516,12 +516,6 @@ export const honors = [
     level: 'State/Regional',
   },
   {
-    id: 'character-counts',
-    title: 'Character Counts Award of the Year',
-    grades: [],
-    level: 'School',
-  },
-  {
     id: 'mvp-barranquilla',
     title: 'MVP, Barranquilla International Games (basketball)',
     grades: [11],
