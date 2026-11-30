@@ -297,14 +297,14 @@ export const activities = [
     continueInCollege: true,
     detail: [
       'Seven years of basketball across two teams: Colegio Montessori’s school team and the UBK club team.',
-      'With the school team we have won five school championships, a state title in 2023 and a national title in 2022. In 2026 we won the Barranquilla tournament, losing only once.',
+      'With the school team we have won five school championships, a state title in 2023 and a national title in 2022. We won the Barranquilla tournament twice, in 2024 and again in 2026, when we lost only once.',
       'I have been the school team’s captain for four years. When the team was fighting among itself, I rebuilt the way we trained to put an end to it.',
       'Individually, I was named MVP at the Miami Heat basketball camp and at the Barranquilla international games. At the Miami Heat camp I also won the Best Teammate Award.',
     ],
     highlights: [
       '5 school championships',
       '2023 state title, 2022 national title',
-      'Won the 2026 Barranquilla tournament, one loss',
+      'Barranquilla champions twice, 2024 and 2026',
       'School captain for four years',
       'MVP and Best Teammate Award, Miami Heat camp',
       'MVP, Barranquilla international games',
