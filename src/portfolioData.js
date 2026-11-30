@@ -310,7 +310,7 @@ export const activities = [
     category: 'extracurricular',
     type: 'Athletics (JV or varsity)',
     sport: 'Basketball',
-    position: 'School Team Captain (4 years)',
+    position: 'Captain, school team and UBK club (4 years each)',
     organization: "Colegio Montessori's Basketball team and UBK team",
     description:
       '5x school champs, 2023 state, 2022 national titles; as captain, rebuilt training to end infighting; won 2026 Barranquilla tournament, lost only once',
@@ -322,14 +322,15 @@ export const activities = [
     detail: [
       'Seven years of basketball across two teams: Colegio Montessori’s school team and the UBK club team.',
       'With the school team we have won five school championships, a state title in 2023 and a national title in 2022. We won the Barranquilla tournament twice, in 2024 and again in 2026, when we lost only once.',
-      'I have been the school team’s captain for four years. When the team was fighting among itself, I rebuilt the way we trained to put an end to it.',
+      'I have been captain of both teams for four years, the school team and the UBK club team. When the team was fighting among itself, I rebuilt the way we trained to put an end to it.',
       'Individually, I was named MVP at the Miami Heat basketball camp and at the Barranquilla international games. At the Miami Heat camp I also won the Best Teammate Award.',
     ],
     highlights: [
       '5 school championships',
       '2023 state title, 2022 national title',
       'Barranquilla champions twice, 2024 and 2026',
-      'School captain for four years',
+      'Captain of the school team for four years',
+      'Captain of the UBK club team for four years',
       'MVP and Best Teammate Award, Miami Heat camp',
       'MVP, Barranquilla international games',
     ],
