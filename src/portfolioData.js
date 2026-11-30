@@ -67,7 +67,6 @@ export const profile = {
     { name: 'Spanish', level: 'Fluent' },
     { name: 'English', level: 'Fluent' },
     { name: 'French', level: 'Fluent' },
-    { name: 'Japanese', level: 'Basic proficiency' },
   ],
 
   links: [{ label: 'GitHub', href: 'https://github.com/echa920' }],
@@ -184,6 +183,12 @@ export const activities = [
       { type: 'image', src: 'media/rover-front.png', caption: 'Front view, measured in millimetres', fit: 'contain' },
       { type: 'image', src: 'media/rover-side.png', caption: 'Side view, measured in millimetres', fit: 'contain' },
       { type: 'image', src: 'media/rover-chassis-circuit.png', caption: 'The chassis and the circuit: an Arduino, four motors and two 9V batteries', fit: 'contain', wide: true },
+      {
+        type: 'video',
+        src: 'media/ut-prep-presentation.mp4',
+        poster: 'media/ut-prep-presentation-poster.jpg',
+        caption: 'Presenting at the UT Austin summer STEM program',
+      },
     ],
   },
   {
@@ -213,7 +218,10 @@ export const activities = [
       'Best Speaker',
       'Best Argument',
     ],
-    media: [],
+    media: [
+      { type: 'image', src: 'media/model-un-delegate.jpg', caption: 'At a Model UN committee session' },
+      { type: 'image', src: 'media/model-un-committee.jpg', caption: 'A Model UN committee in session' },
+    ],
   },
 
   // ----------------------------------------------------------------- service
@@ -282,7 +290,20 @@ export const activities = [
         href: 'https://msnn-montessori-student-news-network.vercel.app/#home',
       },
     ],
-    media: [],
+    media: [
+      {
+        type: 'video',
+        src: 'media/newscast-1.mp4',
+        poster: 'media/newscast-1-poster.jpg',
+        caption: 'On camera for MSNN, the school news broadcast',
+      },
+      {
+        type: 'video',
+        src: 'media/newscast-2.mp4',
+        poster: 'media/newscast-2-poster.jpg',
+        caption: 'Recording an MSNN segment at school',
+      },
+    ],
   },
   {
     id: 'basketball',
@@ -325,6 +346,24 @@ export const activities = [
         poster: 'media/basketball-3x3-poster.jpg',
         caption: '3x3 tournament, FIBA 3x3 Tour Colombia',
       },
+      {
+        type: 'video',
+        src: 'media/basketball-coliseum.mp4',
+        poster: 'media/basketball-coliseum-poster.jpg',
+        caption: 'Game footage, indoor coliseum',
+      },
+      {
+        type: 'video',
+        src: 'media/basketball-outdoor-court.mp4',
+        poster: 'media/basketball-outdoor-court-poster.jpg',
+        caption: 'Game footage, outdoor court',
+      },
+      {
+        type: 'video',
+        src: 'media/basketball-game-2025.mp4',
+        poster: 'media/basketball-game-2025-poster.jpg',
+        caption: 'Game footage, 2025',
+      },
     ],
   },
   {
@@ -354,7 +393,28 @@ export const activities = [
       'Fixed jams and derails mid-match',
       '4th of 16 nationally',
     ],
-    media: [],
+    media: [
+      { type: 'image', src: 'media/robotics-team.jpg', caption: 'With the VEX Robotics team and our robot' },
+      { type: 'image', src: 'media/robotics-drivetrain.jpg', caption: 'Close-up of the robot’s chains and drive wheels', fit: 'contain' },
+      {
+        type: 'video',
+        src: 'media/robotics-robot-walkaround.mp4',
+        poster: 'media/robotics-robot-walkaround-poster.jpg',
+        caption: 'A walk around the robot',
+      },
+      {
+        type: 'video',
+        src: 'media/robotics-launcher-test.mp4',
+        poster: 'media/robotics-launcher-test-poster.jpg',
+        caption: 'Testing the robot with a ball',
+      },
+      {
+        type: 'video',
+        src: 'media/robotics-awards-eia.mp4',
+        poster: 'media/robotics-awards-eia-poster.jpg',
+        caption: 'Awards ceremony at Universidad EIA',
+      },
+    ],
   },
   {
     id: 'band',
@@ -366,10 +426,10 @@ export const activities = [
       "First chair in trumpet: played the Colombian and school anthems for the governor; mentored 5 peers who performed at the school's 50th anniversary.",
     // Timing and college plans still to confirm.
     grades: [9, 10, 11],
-    timing: [],
+    timing: [TIMING.year],
     hoursPerWeek: 5,
     weeksPerYear: 40,
-    continueInCollege: null,
+    continueInCollege: false,
     detail: [
       'I play trumpet in Colegio Montessori’s school band, as first chair, and I have earned straight A’s in band.',
       'We played the Colombian national anthem and the school anthem for the governor.',
@@ -383,6 +443,12 @@ export const activities = [
     ],
     media: [
       { type: 'image', src: 'media/band-trumpet.jpg', caption: 'On trumpet with the school band', focus: 'center 85%' },
+      {
+        type: 'video',
+        src: 'media/band-trumpet-playing.mp4',
+        poster: 'media/band-trumpet-playing-poster.jpg',
+        caption: 'Playing trumpet with the school band',
+      },
     ],
   },
 
@@ -402,10 +468,10 @@ export const activities = [
     // All of high school, and long before it. Timing and college plans still
     // to confirm.
     grades: [9, 10, 11],
-    timing: [],
+    timing: [TIMING.all],
     hoursPerWeek: 5,
     weeksPerYear: 45,
-    continueInCollege: null,
+    continueInCollege: false,
     detail: [
       'The farm has been part of my life for as long as I can remember. Today I co-own a stake in it. My half is mine to run: I keep its records, handle its money and make its sales.',
       'Beyond the books, I manage births, health checks and pasture care, and I have bought and sold cattle at four auctions.',
@@ -419,6 +485,18 @@ export const activities = [
     media: [
       { type: 'image', src: 'media/ranch-horses-cattle.jpg', caption: 'Horses and cattle at the farm' },
       { type: 'image', src: 'media/ranch-mule-herd.jpg', caption: 'Out with the herd on a mule, a few years back' },
+      {
+        type: 'video',
+        src: 'media/ranch-river-ride.mp4',
+        poster: 'media/ranch-river-ride-poster.jpg',
+        caption: 'Riding through a river on horseback',
+      },
+      {
+        type: 'video',
+        src: 'media/ranch-round-pen.mp4',
+        poster: 'media/ranch-round-pen-poster.jpg',
+        caption: 'Riding in the round pen',
+      },
     ],
   },
 ]

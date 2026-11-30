@@ -46,8 +46,8 @@ goes somewhere worth reading.
 
 `src/portfolioData.js` holds Pablo's **real** activities. As of 2026-11-28 the
 Common App fields for eight of them match his submitted-draft application text
-(the 2026–27 form wording, e.g. "Athletics (JV or varsity)"). `class-president`
-and `wakesurfing` are not in the application. Write-ups (`detail`, `highlights`)
+(the 2026–27 form wording, e.g. "Athletics (JV or varsity)"). Class president
+and wakesurfing were removed at his request (2026-11-30). Write-ups (`detail`, `highlights`)
 must never contradict the 150-character descriptions.
 
 ## Commands
