@@ -32,6 +32,18 @@ export default function ActivityDetail({ activity }) {
         )}
       </div>
 
+      {activity.links?.length ? (
+        <ul className="activity-links">
+          {activity.links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} target="_blank" rel="noreferrer">
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
       <MediaGallery items={activity.media} />
 
       {workingView ? <CommonAppFields activity={activity} /> : null}

@@ -470,6 +470,27 @@ a:focus-visible {
   max-width: 68ch;
 }
 
+.activity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.activity-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.activity-links a:hover {
+  background: var(--accent-bg);
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -690,6 +711,12 @@ a:focus-visible {
 /* ========================= print ========================= */
 
 @media print {
+  /* Paper cannot be clicked, so print the address itself. */
+  .activity-links a::after {
+    content: ' ' attr(href);
+    font-weight: 400;
+  }
+
   :root {
     --text: #333;
     --text-h: #000;

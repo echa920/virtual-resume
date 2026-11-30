@@ -267,6 +267,12 @@ export const activities = [
       'Aired at school assembly',
       'Team grew from 6 to 15',
     ],
+    links: [
+      {
+        label: 'Watch MSNN',
+        href: 'https://msnn-montessori-student-news-network.vercel.app/#home',
+      },
+    ],
     media: [],
   },
   {
