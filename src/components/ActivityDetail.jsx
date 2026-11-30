@@ -8,7 +8,7 @@ export default function ActivityDetail({ activity }) {
     <article className="detail">
       <header className="detail-head">
         <p className="detail-type">{activity.type}</p>
-        <h3 className="detail-org">{activity.organization}</h3>
+        <h3 className="detail-org">{activity.title ?? activity.organization}</h3>
         <p className="detail-position">{activity.position}</p>
         <GradeYears grades={activity.grades} />
       </header>

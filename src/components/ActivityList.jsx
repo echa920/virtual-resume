@@ -11,7 +11,7 @@ export default function ActivityList({ activities, active, onSelect }) {
               aria-current={selected ? 'true' : undefined}
               onClick={() => onSelect(activity.id)}
             >
-              <span className="list-org">{activity.organization}</span>
+              <span className="list-org">{activity.title ?? activity.organization}</span>
               <span className="list-position">{activity.position}</span>
             </button>
           </li>

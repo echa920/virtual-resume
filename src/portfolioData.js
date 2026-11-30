@@ -155,7 +155,7 @@ export const activities = [
   {
     id: 'ut-prep',
     category: 'academic',
-    type: 'Computer/Technology',
+    type: 'Computer or technology',
     position: 'Main Engineer, Mars Rover',
     organization: 'University of Texas at Austin Summer STEM Program',
     description:
@@ -178,12 +178,18 @@ export const activities = [
       'Main engineer on a Mars rover that logs temperatures',
       'Coursework published publicly on GitHub',
     ],
-    media: [],
+    // Tinkercad drawings: fit 'contain' so the measurements on the edges survive.
+    media: [
+      { type: 'image', src: 'media/rover-top.png', caption: 'Mars rover, top view in Tinkercad, measured in millimetres', fit: 'contain' },
+      { type: 'image', src: 'media/rover-front.png', caption: 'Front view, measured in millimetres', fit: 'contain' },
+      { type: 'image', src: 'media/rover-side.png', caption: 'Side view, measured in millimetres', fit: 'contain' },
+      { type: 'image', src: 'media/rover-chassis-circuit.png', caption: 'The chassis and the circuit: an Arduino, four motors and two 9V batteries', fit: 'contain', wide: true },
+    ],
   },
   {
     id: 'model-un',
     category: 'academic',
-    type: 'Debate/Speech',
+    type: 'Debate or speech',
     // Answered "No" to the form's leadership question, so there is no role.
     position: '',
     notRequired: ['position'],
@@ -214,7 +220,7 @@ export const activities = [
   {
     id: 'villatina',
     category: 'service',
-    type: 'Community Service (Volunteer)',
+    type: 'Community service or volunteer work',
     // Answered "No" to the form's leadership question, so there is no role.
     position: '',
     organization: "Villatina Children's Foundation",
@@ -246,7 +252,7 @@ export const activities = [
   {
     id: 'newscast',
     category: 'extracurricular',
-    type: 'Journalism/Publication',
+    type: 'Journalism or publishing',
     position: 'Co-founder and Head Reporter',
     organization: "Colegio Montessori's News Broadcasting team: MSNN",
     description:
@@ -278,7 +284,7 @@ export const activities = [
   {
     id: 'basketball',
     category: 'extracurricular',
-    type: 'Athletics: JV/Varsity',
+    type: 'Athletics (JV or varsity)',
     sport: 'Basketball',
     position: 'School Team Captain (4 years)',
     organization: "Colegio Montessori's Basketball team and UBK team",
@@ -304,6 +310,12 @@ export const activities = [
       'MVP, Barranquilla international games',
     ],
     media: [
+      { type: 'image', src: 'media/basketball-barranquilla-2026.jpg', caption: 'Champions, British International School games, Barranquilla, 2026' },
+      { type: 'image', src: 'media/basketball-barranquilla-2024.jpg', caption: 'Champions, British International School games, Barranquilla, 2024' },
+      { type: 'image', src: 'media/basketball-lab-2023.jpg', caption: 'Champions, LAB tournament, 2023' },
+      { type: 'image', src: 'media/basketball-game.jpg', caption: 'Playing for Colegio Montessori' },
+      { type: 'image', src: 'media/basketball-team-medals.jpg', caption: 'With teammates after a tournament' },
+      { type: 'image', src: 'media/basketball-heat-camp-2024.jpg', caption: 'Best Teammate Award, Miami Heat camp, 2024' },
       {
         type: 'video',
         src: 'media/basketball-3x3.mp4',
@@ -365,7 +377,9 @@ export const activities = [
       'Played the anthems for the governor',
       'Mentored 5 peers who performed at the 50th anniversary',
     ],
-    media: [],
+    media: [
+      { type: 'image', src: 'media/band-trumpet.jpg', caption: 'On trumpet with the school band', focus: 'center 85%' },
+    ],
   },
 
   // ----------------------------------------------------------------- outdoor
@@ -374,7 +388,9 @@ export const activities = [
     category: 'outdoor',
     type: 'Family responsibilities',
     position: 'Co-owner, cattle ranch',
-    // Left blank on the form: there is no organization for this one.
+    // Left blank on the form: there is no organization for this one. The
+    // website-only title stands in for it as the heading.
+    title: 'Cattle ranch',
     organization: '',
     notRequired: ['organization'],
     description:
@@ -395,7 +411,10 @@ export const activities = [
       'Births, health checks and pasture care',
       'Cattle bought and sold at 4 auctions',
     ],
-    media: [],
+    media: [
+      { type: 'image', src: 'media/ranch-horses-cattle.jpg', caption: 'Horses and cattle at the farm' },
+      { type: 'image', src: 'media/ranch-mule-herd.jpg', caption: 'Out with the herd on a mule, a few years back' },
+    ],
   },
 ]
 

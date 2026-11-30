@@ -509,6 +509,31 @@ a:focus-visible {
   background: var(--bg);
 }
 
+/* Portrait photos lose their top and bottom to the 4:3 crop; faces sit high in
+   the frame, so keep the top and give up the floor. */
+.gallery img {
+  display: block;
+  height: auto;
+  object-position: center 20%;
+}
+
+.gallery a {
+  display: block;
+}
+
+/* Drawings and screenshots: an edge often holds a label or a measurement, so
+   show the whole thing rather than crop it. */
+.gallery img.is-contain {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+}
+
+.gallery li.is-wide img.is-contain {
+  max-height: 420px;
+}
+
 /* Phone clips are portrait. The shared 4/3 crop above would cut the top and
    bottom off one, so a video keeps its own ratio and letterboxes the cell
    instead. The max-height stops a 9:16 clip from towering over its neighbours. */
