@@ -512,13 +512,14 @@ export const honors = [
     id: 'mun-awards',
     title: 'Model UN: Best Delegate, Best Speaker, Best Argument',
     grades: [],
-    level: null,
+    // Won at school and regional conferences; the form takes one level, so the highest.
+    level: 'State/Regional',
   },
   {
     id: 'character-counts',
     title: 'Character Counts Award of the Year',
     grades: [],
-    level: null,
+    level: 'School',
   },
   {
     id: 'mvp-barranquilla',
