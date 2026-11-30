@@ -526,9 +526,15 @@ export const honors = [
     level: 'International',
   },
   {
+    id: 'state-champions',
+    title: 'State Basketball Champions, Colegio Montessori team (2023)',
+    grades: [],
+    level: 'State/Regional',
+  },
+  {
     id: 'mvp-miami',
     title: 'MVP and Best Teammate Award, Miami Heat Basketball Camp',
     grades: [],
-    level: null,
+    level: 'International',
   },
 ]
