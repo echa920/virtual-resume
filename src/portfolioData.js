@@ -245,7 +245,10 @@ export const activities = [
       'All 5 stayed in school and learned to read',
       'Founded the Puerto Boyacá toy drives, 2023–26',
     ],
-    media: [],
+    media: [
+      { type: 'image', src: 'media/villatina-game.jpg', caption: 'Playing a game with two of the kids' },
+      { type: 'image', src: 'media/villatina-choco-thanks.jpg', caption: 'A thank-you from Chocó for donations from Montessori, part of the toy drives', fit: 'contain' },
+    ],
   },
 
   // --------------------------------------------------------- extracurricular
@@ -361,19 +364,20 @@ export const activities = [
     organization: "Colegio Montessori's school band",
     description:
       "First chair in trumpet: played the Colombian and school anthems for the governor; mentored 5 peers who performed at the school's 50th anniversary.",
-    // Not readable from the pasted form: the grade, timing and college boxes.
-    grades: [],
+    // Timing and college plans still to confirm.
+    grades: [9, 10, 11],
     timing: [],
     hoursPerWeek: 5,
     weeksPerYear: 40,
     continueInCollege: null,
     detail: [
-      'I play trumpet in Colegio Montessori’s school band, as first chair.',
+      'I play trumpet in Colegio Montessori’s school band, as first chair, and I have earned straight A’s in band.',
       'We played the Colombian national anthem and the school anthem for the governor.',
       'I also mentored five of my peers, who went on to perform at the school’s 50th anniversary.',
     ],
     highlights: [
       'First chair, trumpet',
+      'Straight A’s in band',
       'Played the anthems for the governor',
       'Mentored 5 peers who performed at the 50th anniversary',
     ],
@@ -395,14 +399,15 @@ export const activities = [
     notRequired: ['organization'],
     description:
       'Co-own a farm stake: run records, money, and sales for my half; also manage births, health checks, pasture care, and cattle bought/sold at 4 auctions.',
-    // Not readable from the pasted form: the grade, timing and college boxes.
-    grades: [],
+    // All of high school, and long before it. Timing and college plans still
+    // to confirm.
+    grades: [9, 10, 11],
     timing: [],
     hoursPerWeek: 5,
     weeksPerYear: 45,
     continueInCollege: null,
     detail: [
-      'I co-own a stake in a cattle farm. My half is mine to run: I keep its records, handle its money and make its sales.',
+      'The farm has been part of my life for as long as I can remember. Today I co-own a stake in it. My half is mine to run: I keep its records, handle its money and make its sales.',
       'Beyond the books, I manage births, health checks and pasture care, and I have bought and sold cattle at four auctions.',
     ],
     highlights: [
