@@ -58,4 +58,4 @@ npm run build
 npm run lint     # oxlint, must stay clean
 ```
 
-GitHub Pages is **not** set up yet.
+Live at https://echa920.github.io/virtual-resume/ — every push to `main` redeploys via `.github/workflows/deploy.yml`.
