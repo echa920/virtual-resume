@@ -293,12 +293,6 @@ export const activities = [
     media: [
       {
         type: 'video',
-        src: 'media/newscast-1.mp4',
-        poster: 'media/newscast-1-poster.jpg',
-        caption: 'On camera for MSNN, the school news broadcast',
-      },
-      {
-        type: 'video',
         src: 'media/newscast-2.mp4',
         poster: 'media/newscast-2-poster.jpg',
         caption: 'Recording an MSNN segment at school',
