@@ -59,6 +59,15 @@ goes somewhere worth reading.
 - The résumé PDF (`public/Pablo-Echavarria-Builes-Resume.pdf`) is printed from
   `resume/resume.html` with headless Chrome — the command is in that file. Edit
   both the résumé and `portfolioData.js` together so they never disagree.
+- **The portfolio PDF is what colleges actually receive.** Their upload boxes
+  take only PDFs, so the designed 6-page portfolio
+  (`public/Pablo-Echavarria-Builes-Portfolio.pdf`) matters more than the site.
+  `resume/portfolio.mjs` builds it from `portfolioData.js` (gitignored output
+  `resume/portfolio.html`); the print steps are at the bottom of that file.
+  Run `resume/shrink-media.ps1` first: full-size photos push the PDF past the
+  5 MB upload limit. Pages are fixed letter-size boxes, so after any content
+  edit check that nothing runs into a page footer. Videos can't play in a PDF;
+  their stills link to the matching section of the site.
 
 ## Status
 

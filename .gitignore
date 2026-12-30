@@ -25,3 +25,7 @@ dist-ssr
 
 # Local design preview (not part of the app)
 resume-preview.html
+
+# Portfolio PDF build output (regenerate with resume/portfolio.mjs)
+resume/portfolio.html
+resume/pdf-media/
