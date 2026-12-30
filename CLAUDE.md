@@ -16,15 +16,28 @@ goes somewhere worth reading.
 
 - All content lives in `src/portfolioData.js`. Content edits should never require
   touching a component.
-- Four categories (`academic`, `service`, `extracurricular`, `outdoor`) shown as an
-  ARIA tablist with roving arrow-key focus, then a master-detail split: activity
-  list left, full detail right.
-- Each activity carries Common App fields (`type` from `ACTIVITY_TYPES`, `position`
-  50ch, `organization` 100ch, `description` 150ch, `grades`, `timing`,
-  `hoursPerWeek`, `weeksPerYear`, `continueInCollege`) plus unlimited website-only
-  fields (`detail`, `highlights`, `photos`).
-- `CommonAppFields.jsx` renders live character counters against the real caps and
-  copy buttons, so the site is where you draft and the form is where you paste.
+- One scrolling page: sticky `Nav` → `Hero` → numbered `Section`s
+  (Engineering, Leadership, Community, Education, Additional activities,
+  Timeline) → `Footer`. Section order and intros are in `App.jsx`.
+- **Engineering** renders `projects` (VEX launcher, Mars rover, Lelantos), each
+  pointing at a Common App activity by `activityId` and reusing its `media`.
+  Every other activity renders as an `Entry` in the section named by its
+  `section` field, in `commonAppOrder`.
+- Each activity carries Common App fields (`type`, `position` 50ch,
+  `organization` 100ch, `description` 150ch, `grades`, `timing`,
+  `hoursPerWeek`, `weeksPerYear`, `continueInCollege`) plus website-only
+  fields (`title`, `subtitle`, `role`, `when`, `detail`, `highlights`,
+  `media`, `links`).
+- `?form` (`src/viewMode.js`) adds a "Common App entries" section with
+  `CommonAppFields.jsx` counters and copy buttons, missing-field warnings, and
+  each project's `todo` list. The plain URL is what colleges see.
+- One shared `<dialog>` lightbox (`Lightbox.jsx` + `lightboxContext.js`)
+  serves every gallery; `MediaGallery.jsx` documents the media item format.
+- **The published HTML is prerendered.** `npm run build` runs the client build,
+  an SSR build of `src/entry-server.jsx`, then `scripts/prerender.mjs`, which
+  writes the rendered page into `dist/index.html`. `main.jsx` hydrates that
+  markup (or renders fresh for `?form` and the dev server). So components must
+  not read `window`/`document` during render — only in effects.
 
 ## Things that will bite you
 
@@ -32,15 +45,20 @@ goes somewhere worth reading.
   rewrites absolute asset paths in `index.html` but *not* in JS strings, so any
   `public/` asset referenced from JS must go through `src/assetUrl.js`. A bare
   `/photo.jpg` silently 404s only once deployed.
-- **Panels and details stay mounted, hidden via the `hidden` attribute**, not
-  unmounted. This is deliberate: the print stylesheet overrides `[hidden]` to
-  reveal every activity in every category, one category per page. Switching to
-  conditional rendering would silently break printing.
-- `ActivityList.jsx` must only export a component — `gradeRange` lives in
-  `src/gradeRange.js` because oxlint's `react(only-export-components)` rule flags
-  mixed exports.
+- **Collapsed content stays mounted, hidden with the `hidden` attribute**, not
+  unmounted: entry stories, project details and extra gallery tiles. The print
+  stylesheet reveals `.expandable[hidden]` and `.gallery-item[hidden]`, so the
+  printed page is complete. Conditional rendering would silently break printing.
+  `index.css` forces `[hidden] { display: none !important }` because class
+  rules like `.prose { display: flex }` would otherwise beat the attribute.
+- oxlint's `react(only-export-components)` rule flags component files that
+  export anything else — that is why the lightbox context lives in its own
+  `.js` file.
 - Semantic `--danger*` tokens are separate from `--accent` on purpose; warnings
   should not read as branding.
+- The résumé PDF (`public/Pablo-Echavarria-Builes-Resume.pdf`) is printed from
+  `resume/resume.html` with headless Chrome — the command is in that file. Edit
+  both the résumé and `portfolioData.js` together so they never disagree.
 
 ## Status
 

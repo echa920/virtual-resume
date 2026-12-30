@@ -1,73 +1,108 @@
+/* Design tokens. The site is dark by design — navy and charcoal with one
+   blue accent — so there is no light theme; print gets its own palette in
+   App.css. */
 :root {
-  --text: #4b5563;
-  --text-h: #0f172a;
-  --text-muted: #6b7280;
-  --bg: #ffffff;
-  --bg-soft: #f8fafc;
-  --border: #e5e7eb;
-  --accent: #2563eb;
-  --accent-bg: rgba(37, 99, 235, 0.08);
+  --bg: #0a1120;
+  --bg-raised: #0e1729;
+  --surface: #111c31;
+  --surface-2: #16233c;
+  --line: rgba(148, 172, 214, 0.13);
+  --line-strong: rgba(148, 172, 214, 0.26);
+
+  --text: #b9c5d8;
+  --text-h: #f2f5fa;
+  --text-muted: #8494ad;
+
+  --accent: #5b9dff;
+  --accent-strong: #3f86f5;
+  --accent-soft: #9cc3ff;
+  --accent-bg: rgba(91, 157, 255, 0.12);
+  --paper: #e9edf3;
 
   /* Semantic, kept separate from the accent so warnings never read as branding. */
-  --danger: #b42318;
-  --danger-bg: rgba(180, 35, 24, 0.06);
-  --danger-border: rgba(180, 35, 24, 0.35);
+  --danger: #ff8a7a;
+  --danger-bg: rgba(255, 138, 122, 0.1);
+  --danger-border: rgba(255, 138, 122, 0.35);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  font: 17px/1.6 var(--sans);
-  color-scheme: light dark;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --nav-h: 64px;
+  --gutter: 24px;
+  --max: 1160px;
+
+  font: 17px/1.65 var(--sans);
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (max-width: 640px) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --text-muted: #8b93a1;
-    --bg: #16171d;
-    --bg-soft: #1c1e26;
-    --border: #2e303a;
-    --accent: #7aa2f7;
-    --accent-bg: rgba(122, 162, 247, 0.14);
-
-    --danger: #ff8a7a;
-    --danger-bg: rgba(255, 138, 122, 0.1);
-    --danger-border: rgba(255, 138, 122, 0.35);
+    --gutter: 16px;
+    font-size: 16px;
   }
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  overflow-x: clip;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   color: var(--text-h);
-  line-height: 1.25;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 600;
+}
+
+p,
+figure {
   margin: 0;
 }
 
-p {
-  margin: 0;
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-soft);
   text-decoration: none;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--text-h);
 }
 
 ul,
@@ -77,4 +112,35 @@ dd {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(91, 157, 255, 0.35);
+  color: #fff;
+}
+
+/* Class rules like .prose { display: flex } would otherwise beat the
+   attribute and show collapsed content. Print re-reveals what it needs. */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

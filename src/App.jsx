@@ -1,113 +1,132 @@
-import { useMemo, useState } from 'react'
-import Header from './components/Header'
-import CategoryTabs from './components/CategoryTabs'
-import ActivityList from './components/ActivityList'
-import ActivityDetail from './components/ActivityDetail'
-import SampleBanner from './components/SampleBanner'
-import Academics from './components/Academics'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import Section from './components/Section'
+import ProjectCard from './components/ProjectCard'
+import Entry from './components/Entry'
+import Education from './components/Education'
+import Timeline from './components/Timeline'
+import Footer from './components/Footer'
+import LightboxProvider from './components/Lightbox'
+import CommonAppDrafts from './components/CommonAppDrafts'
 import NoIndex from './components/NoIndex'
-import { categories, activities, isSampleData, unlisted } from './portfolioData'
+import { activities, commonAppOrder, projects, sections, unlisted } from './portfolioData'
 import { workingView } from './viewMode'
 import './App.css'
 
-function App() {
-  const byCategory = useMemo(() => {
-    const map = {}
-    for (const category of categories) {
-      map[category.id] = activities.filter((a) => a.category === category.id)
-    }
-    return map
-  }, [])
+const byId = Object.fromEntries(activities.map((a) => [a.id, a]))
+const sectionMeta = Object.fromEntries(sections.map((s) => [s.id, s]))
 
-  const counts = useMemo(() => {
-    const map = {}
-    for (const category of categories) {
-      map[category.id] = byCategory[category.id].length
-    }
-    return map
-  }, [byCategory])
+// Activities for a section, in the order they appear in the Common App.
+function entriesFor(sectionId) {
+  return commonAppOrder.map((id) => byId[id]).filter((a) => a?.section === sectionId)
+}
 
-  const [activeCategory, setActiveCategory] = useState(categories[0].id)
+// Media belongs to the activity; a project shows its activity's media, except
+// a text-only project (no cover), whose activity is already shown by another.
+function mediaFor(project) {
+  return project.cover ? (byId[project.activityId]?.media ?? []) : []
+}
 
-  // One remembered selection per category, so switching tabs and coming back
-  // does not lose the activity you were reading.
-  const [selected, setSelected] = useState(() => {
-    const map = {}
-    for (const category of categories) {
-      map[category.id] = byCategory[category.id][0]?.id ?? null
-    }
-    return map
-  })
+const NAV = [
+  { id: 'engineering', label: 'Engineering' },
+  { id: 'leadership', label: 'Leadership' },
+  { id: 'community', label: 'Community' },
+  { id: 'education', label: 'Education' },
+  { id: 'timeline', label: 'Timeline' },
+]
 
-  function select(categoryId, activityId) {
-    setSelected((prev) => ({ ...prev, [categoryId]: activityId }))
-  }
+export default function App() {
+  const navLinks = workingView ? [...NAV, { id: 'common-app', label: 'Common App' }] : NAV
+  let index = 0
 
   return (
-    <main className="page">
-      {unlisted || isSampleData ? <NoIndex /> : null}
-      {isSampleData ? <SampleBanner /> : null}
+    <LightboxProvider>
+      {unlisted ? <NoIndex /> : null}
+      <a className="skip" href="#engineering">
+        Skip to content
+      </a>
+
+      <Nav links={navLinks} />
 
       {workingView ? (
         <p className="working-note" role="status">
-          <strong>Working view.</strong> Common App fields and everything still
-          missing are shown. Drop <code>?form</code> from the address for the
-          clean version.
+          <strong>Working view.</strong> The Common App section and the notes on what is missing are
+          shown at the bottom. Drop <code>?form</code> from the address for the version colleges see.
         </p>
       ) : null}
 
-      <Header />
+      <Hero />
 
-      <Academics />
+      <main>
+        <Section
+          id="engineering"
+          index={++index}
+          heading={sectionMeta.engineering.heading}
+          intro="What I have designed, built and programmed: a competition robot, a rover at UT Austin, and the software I wrote there."
+        >
+          <div className="projects">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} media={mediaFor(project)} />
+            ))}
+          </div>
+        </Section>
 
-      <CategoryTabs
-        categories={categories}
-        counts={counts}
-        active={activeCategory}
-        onChange={setActiveCategory}
-      />
+        <Section
+          id="leadership"
+          index={++index}
+          heading={sectionMeta.leadership.heading}
+          intro="Two basketball teams I captain, the newscast I co-founded, and Model UN."
+        >
+          <div className="entries">
+            {entriesFor('leadership').map((a) => (
+              <Entry key={a.id} activity={a} />
+            ))}
+          </div>
+        </Section>
 
-      {/* Every panel stays mounted and is hidden with [hidden] rather than
-          unmounted, so printing can reveal all four at once. */}
-      {categories.map((category) => {
-        const list = byCategory[category.id]
-        const activeId = selected[category.id]
+        <Section
+          id="community"
+          index={++index}
+          heading={sectionMeta.community.heading}
+          intro="Four years of weekly tutoring in Medellín, and my share of the family ranch."
+        >
+          <div className="entries">
+            {entriesFor('community').map((a) => (
+              <Entry key={a.id} activity={a} />
+            ))}
+          </div>
+        </Section>
 
-        return (
-          <section
-            key={category.id}
-            id={`panel-${category.id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${category.id}`}
-            hidden={category.id !== activeCategory}
-            className="panel"
+        <Section id="education" index={++index} heading="Education and honors">
+          <Education />
+        </Section>
+
+        <Section id="more" index={++index} heading={sectionMeta.more.heading}>
+          <div className="entries">
+            {entriesFor('more').map((a) => (
+              <Entry key={a.id} activity={a} />
+            ))}
+          </div>
+        </Section>
+
+        <Section id="timeline" index={++index} heading="Timeline" intro="The same story in order. Each line links to the full entry above.">
+          <Timeline />
+        </Section>
+
+        {workingView ? (
+          <Section
+            id="common-app"
+            index={++index}
+            heading="Common App entries"
+            intro="Exactly what goes in the form, in the order it is listed there. Only visible with ?form."
+            className="section-working"
           >
-            <h2 className="panel-title">{category.heading}</h2>
+            <CommonAppDrafts />
+          </Section>
+        ) : null}
+      </main>
 
-            {list.length === 0 ? (
-              <p className="empty">Nothing listed here yet.</p>
-            ) : (
-              <div className="split">
-                <ActivityList
-                  activities={list}
-                  active={activeId}
-                  onSelect={(id) => select(category.id, id)}
-                />
-
-                <div className="detail-pane">
-                  {list.map((activity) => (
-                    <div key={activity.id} hidden={activity.id !== activeId}>
-                      <ActivityDetail activity={activity} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        )
-      })}
-    </main>
+      <Footer />
+    </LightboxProvider>
   )
 }
-
-export default App

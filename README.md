@@ -1,8 +1,8 @@
 # virtual-resume
 
-An interactive college application portfolio built with React and Vite. Four
-categories — Academic, Charitable, Extracurricular, Outdoor — each with a list of
-activities you click to read in depth.
+Pablo Echavarria Builes's college application portfolio, built with React and
+Vite: engineering projects first, then leadership, community, education and a
+timeline, on one scrolling page. Live at https://echa920.github.io/virtual-resume/.
 
 The point of the site is the gap it fills: the Common App gives you **150
 characters** to describe an activity. This holds the 150-character version *and*
@@ -13,8 +13,7 @@ the full story behind it, so a link in your application goes somewhere useful.
 Everything lives in [`src/portfolioData.js`](src/portfolioData.js). You should not
 need to touch a component.
 
-The file currently contains **sample data** — invented activities used to show the
-layout. Replace all of it.
+The content is real. Never add a fact that has not been confirmed.
 
 ### Per-activity fields
 
@@ -37,24 +36,28 @@ Website-only fields, with no length limit — this is where the depth goes:
 | --- | --- |
 | `detail` | Array of paragraphs, the main narrative |
 | `highlights` | Short bulleted outcomes above the narrative |
-| `photos` | `{ src, caption }` grid |
+| `media` | Photos and clips; see the format notes in `src/components/MediaGallery.jsx` |
 
 The site shows a live character count next to each capped field and turns it red
 when you're over, so you can write here and paste into the form with confidence.
 Each capped field also has a **Copy** button.
 
-The Common App accepts **10 activities**; the header counts yours and warns if you
-list more.
+Those counters and copy buttons appear only in the working view: add `?form` to
+the address. The plain address is the clean version for colleges.
 
 ## Adding photos
 
-Put images in [`public/`](public/) and reference them by filename:
+Put images and clips in [`public/media/`](public/media/) and add them to an
+activity's `media` list:
 
 ```js
-photos: [{ src: 'robotics-team.jpg', caption: 'State finals, spring 2026' }],
+media: [
+  { type: 'image', src: 'media/robotics-team.jpg', caption: 'With the team and our robot' },
+  { type: 'video', src: 'media/clip.mp4', poster: 'media/clip-poster.jpg', caption: '...' },
+],
 ```
 
-Same for your headshot — set `profile.photo`. A leading `/` is optional; paths are
+The hero picture is `profile.photo`; swap in a headshot there any time. Paths are
 joined against Vite's `BASE_URL` so they resolve both locally and on GitHub Pages.
 
 ## Running locally
@@ -69,12 +72,12 @@ npm run lint     # oxlint
 
 ## Notes
 
-- Light and dark themes follow the OS setting.
-- Category tabs are a proper ARIA tablist — arrow keys, Home and End all work.
-- **Printing expands everything.** On screen you see one activity at a time; in
-  print every activity in every category is revealed, one category per page. So
-  Ctrl+P produces a complete activities packet, not a screenshot of what happened
-  to be open.
+- The design is dark on purpose (navy, one blue accent); print switches to a
+  light palette.
+- **Printing expands everything**: every collapsed story, project detail and
+  photo is revealed, so Ctrl+P produces a complete packet.
+- `npm run build` also prerenders the page into `dist/index.html`, so it reads
+  fully without JavaScript, for search engines and AI tools fetching the link.
 - `vite.config.js` sets `base: '/virtual-resume/'` for GitHub Pages. Change it to
   `'/'` for a custom domain.
 
@@ -84,18 +87,18 @@ Each activity has a `media` array. Three kinds of item:
 
 ```js
 media: [
-  { type: 'image', src: 'robotics-team.jpg', caption: 'VEX regional, 2025' },
-  { type: 'video', src: 'clip.mp4', poster: 'still.jpg', caption: 'Newscast open' },
+  { type: 'image', src: 'media/robotics-team.jpg', caption: 'With the team and our robot' },
+  { type: 'video', src: 'media/clip.mp4', poster: 'media/still.jpg', caption: 'Newscast open' },
   { type: 'embed', src: 'https://www.youtube.com/embed/VIDEO_ID', caption: 'Full episode' },
 ]
 ```
 
-Files for `image` and `video` go in [`public/`](public/) and are referenced by
-filename. `embed` takes a full YouTube or Vimeo **embed** URL — note `/embed/`,
+Files for `image` and `video` go in [`public/media/`](public/media/). `embed` takes a full YouTube or Vimeo **embed** URL — note `/embed/`,
 not the `watch?v=` address from the browser bar.
 
-Images sit in a grid; embeds span the full width, since a thumbnail-sized player
-is unusable.
+Everything sits in a grid of same-size tiles; clicking one opens the full photo,
+or plays the clip or embed, in a full-screen viewer. Give an embed a `poster`
+image, or its tile is a plain play button.
 
 ### Keep video out of the repo
 
