@@ -19,7 +19,7 @@ export const unlisted = true
 
 export const profile = {
   name: 'Pablo Echavarria Builes',
-  tagline: 'Class of 2027 · Applying to US universities from Medellín, Colombia',
+  tagline: 'Class of 2027 · Intended major: Mechanical Engineering · Medellín, Colombia',
 
   // Drop your photo in public/ and point to it, e.g. 'headshot.jpg'.
   photo: '',
@@ -31,7 +31,7 @@ export const profile = {
 
   intro:
     'Four things have taken most of my time in high school: a newscast I helped ' +
-    'build from nothing, a basketball court, Model UN, and code. Click any activity ' +
+    'build from nothing, a basketball court, Model UN, and engineering. Click any activity ' +
     'for the version that does not fit in 150 characters.',
 
   location: 'Medellín, Colombia',

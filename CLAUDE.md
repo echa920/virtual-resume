@@ -1,7 +1,7 @@
 # virtual-resume
 
 Interactive college application portfolio for Pablo Echavarria Builes, applying
-Fall 2027, intended major Computer Science. First-generation Colombian.
+Fall 2027, intended major Mechanical Engineering. First-generation Colombian.
 
 Despite the repo name, this is **not** a job resume — it was pivoted to a college
 application portfolio. Don't reintroduce job-resume framing.
